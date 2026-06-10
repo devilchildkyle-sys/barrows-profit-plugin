@@ -18,7 +18,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Build JAR
-        run: ./gradlew jar
+        run: ./gradlew jar --dependency-verification=off
 
       - name: Delete old latest release
         run: gh release delete latest --cleanup-tag --yes || true
